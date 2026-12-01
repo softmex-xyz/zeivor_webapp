@@ -2,11 +2,11 @@
 
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\CraftController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\ServiceController;
-use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ProviderController;
 use App\Http\Controllers\ProviderLocationController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -26,13 +26,15 @@ Route::middleware('auth')->group(function (): void {
 
     Route::prefix('users')->group(function (): void {
         Route::get('/', [UserController::class, 'index'])->middleware('can:manage-users')->name('users.index');
+        Route::post('/me/service-requests', [UserController::class, 'requestService'])->name('users.service-requests.store');
         Route::get('/{id}', [UserController::class, 'show'])->name('users.show');
         Route::patch('/{id}', [UserController::class, 'update'])->name('users.update');
         Route::delete('/{id}', [UserController::class, 'destroy'])->name('users.destroy');
     });
 
-    Route::prefix('providers')->group(function (): void{
+    Route::prefix('providers')->group(function (): void {
         Route::get('/', [ProviderController::class, 'index'])->name('providers.index');
+        Route::get('/by-craft/{craftId}', [ProviderController::class, 'byCraft'])->name('providers.by-craft');
         Route::post('/nearby', [ProviderLocationController::class, 'nearby'])->name('providers.nearby');
         Route::patch('/me/order-availability', [ProviderController::class, 'updateOrderAvailability'])->name('providers.order-availability');
         Route::put('/me/location', [ProviderLocationController::class, 'share'])->name('providers.location.share');
@@ -43,7 +45,7 @@ Route::middleware('auth')->group(function (): void {
         Route::delete('/{id}', [ProviderController::class, 'destroy'])->name('providers.destroy');
     });
 
-    Route::prefix('services')->group(function(): void {
+    Route::prefix('services')->group(function (): void {
         Route::get('/', [ServiceController::class, 'index'])->name('services.index');
         Route::get('/{id}', [ServiceController::class, 'show'])->name('services.show');
         Route::post('/', [ServiceController::class, 'store'])->name('services.store');
@@ -51,7 +53,7 @@ Route::middleware('auth')->group(function (): void {
         Route::delete('/{id}', [ServiceController::class, 'destroy'])->name('services.destroy');
     });
 
-    Route::prefix('reviews')->group(function(): void {
+    Route::prefix('reviews')->group(function (): void {
         Route::get('/', [ReviewController::class, 'index'])->name('reviews.index');
         Route::get('/{id}', [ReviewController::class, 'show'])->name('reviews.show');
         Route::post('/', [ReviewController::class, 'store'])->name('reviews.store');

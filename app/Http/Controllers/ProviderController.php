@@ -23,6 +23,22 @@ class ProviderController extends Controller
         return response()->json(['accepting_orders' => $provider->accepting_orders]);
     }
 
+    public function byCraft(Request $request, int|string $craftId): JsonResponse
+    {
+        $params = $request->validate([
+            'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
+            'radius_km' => ['nullable', 'numeric', 'gt:0', 'max:100'],
+        ]);
+
+        return response()->json(ProviderService::getProvidersByCraft(
+            $craftId,
+            isset($params['latitude']) ? (float) $params['latitude'] : null,
+            isset($params['longitude']) ? (float) $params['longitude'] : null,
+            (float) ($params['radius_km'] ?? 3),
+        )->values());
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -50,9 +66,11 @@ class ProviderController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Provider $provider)
+    public function show(Request $request, int|string $id): JsonResponse
     {
-        //
+        abort_unless(Provider::where('user_id', $request->user()?->getKey())->exists(), 403);
+
+        return ProviderService::getProviderProfileResponse($id);
     }
 
     /**
