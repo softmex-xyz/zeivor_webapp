@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\Provider;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Validation\ValidationException;
 
@@ -79,6 +81,35 @@ class UserService
         $data['phone'] = $phone;
 
         return $data;
+    }
+
+    /** @param array{craft_id: int|string, provider_id: int|string, description: string, address: string, latitude?: float|int|string|null, longitude?: float|int|string|null} $data */
+    public static function requestService(User $client, array $data): Service
+    {
+        $provider = Provider::whereKey($data['provider_id'])
+            ->where('user_id', '!=', $client->getKey())
+            ->where('accepting_orders', true)
+            ->whereHas('crafts', fn ($query) => $query->whereKey($data['craft_id']))
+            ->first();
+
+        if (! $provider) {
+            throw ValidationException::withMessages([
+                'provider_id' => 'The provider is not available for this job.',
+            ]);
+        }
+
+        $service = ServiceService::createService([
+            'client_id' => $client->getKey(),
+            'provider_id' => $provider->id,
+            'craft_id' => $data['craft_id'],
+            'description' => $data['description'],
+            'address' => $data['address'],
+            'latitude' => $data['latitude'] ?? null,
+            'longitude' => $data['longitude'] ?? null,
+            'status' => 'pending',
+        ]);
+
+        return $service->load('provider.user:id,name,phone', 'craft:id,name');
     }
 
     public static function loginUser($credentials)

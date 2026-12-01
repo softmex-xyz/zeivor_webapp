@@ -22,6 +22,21 @@ class UserController extends Controller
         return response()->json($users);
     }
 
+    // request a service from a provider who can do the job
+    public function requestService(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'craft_id' => ['required', 'integer', Rule::exists('crafts', 'id')->where('active', true)],
+            'description' => ['required', 'string', 'max:5000'],
+            'address' => ['required', 'string', 'max:500'],
+            'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
+            'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
+            'provider_id' => ['required', 'integer', 'exists:providers,id'],
+        ]);
+
+        return response()->json(UserService::requestService($request->user(), $data), 201);
+    }
+
     // show data for selected user
     public function show($id)
     {
