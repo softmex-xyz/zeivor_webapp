@@ -20,6 +20,17 @@ class ProviderService
         return Provider::find($id);
     }
 
+    public static function setOrderAvailability(int|string $userId, bool $acceptingOrders): Provider
+    {
+        $provider = Provider::where('user_id', $userId)->firstOrFail();
+
+        if (! $provider->update(['accepting_orders' => $acceptingOrders])) {
+            throw new RuntimeException('The provider availability could not be updated.');
+        }
+
+        return $provider;
+    }
+
     /** @param array<string, mixed> $data */
     public static function createProvider(array $data): Provider
     {

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'description', 'photo_url', 'ine_url', 'no_crime_url', 'available', 'km_radius'])]
+#[Fillable(['user_id', 'description', 'photo_url', 'ine_url', 'no_crime_url', 'available', 'accepting_orders', 'km_radius'])]
 class Provider extends Model
 {
     /** @return array<string, string> */
@@ -15,6 +15,7 @@ class Provider extends Model
         return [
             'verified' => 'boolean',
             'available' => 'boolean',
+            'accepting_orders' => 'boolean',
             'km_radius' => 'integer',
             'avg_rating' => 'decimal:2',
             'reviews_count' => 'integer',
