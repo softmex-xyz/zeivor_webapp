@@ -6,6 +6,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ProviderController;
+use App\Http\Controllers\ProviderLocationController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -32,6 +33,10 @@ Route::middleware('auth')->group(function (): void {
 
     Route::prefix('providers')->group(function (): void{
         Route::get('/', [ProviderController::class, 'index'])->name('providers.index');
+        Route::post('/nearby', [ProviderLocationController::class, 'nearby'])->name('providers.nearby');
+        Route::patch('/me/order-availability', [ProviderController::class, 'updateOrderAvailability'])->name('providers.order-availability');
+        Route::put('/me/location', [ProviderLocationController::class, 'share'])->name('providers.location.share');
+        Route::delete('/me/location', [ProviderLocationController::class, 'stopSharing'])->name('providers.location.stop-sharing');
         Route::get('/{id}', [ProviderController::class, 'show'])->name('providers.show');
         Route::post('/', [ProviderController::class, 'store'])->name('providers.store');
         Route::patch('/{id}', [ProviderController::class, 'update'])->name('providers.update');

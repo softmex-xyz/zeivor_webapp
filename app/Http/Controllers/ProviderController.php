@@ -3,10 +3,26 @@
 namespace App\Http\Controllers;
 
 use App\Models\Provider;
+use App\Services\ProviderService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ProviderController extends Controller
 {
+    public function updateOrderAvailability(Request $request): JsonResponse
+    {
+        $request->validate([
+            'accepting_orders' => ['required', 'boolean'],
+        ]);
+
+        $provider = ProviderService::setOrderAvailability(
+            $request->user()->getKey(),
+            $request->boolean('accepting_orders'),
+        );
+
+        return response()->json(['accepting_orders' => $provider->accepting_orders]);
+    }
+
     /**
      * Display a listing of the resource.
      */
