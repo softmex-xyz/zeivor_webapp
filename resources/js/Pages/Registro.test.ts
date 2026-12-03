@@ -92,7 +92,7 @@ describe("Registro", () => {
             'aside[aria-label="Vista previa del perfil"]',
         );
         expect(preview?.textContent).toContain("Tu nombre");
-        expect(preview?.textContent).toContain("Tu especialidad · Tu ciudad");
+        expect(preview?.textContent).toContain("Tu oficio · Tu ciudad");
 
         expect(
             root.querySelector('main a[href="/terminos-y-condiciones"]'),

@@ -12,6 +12,7 @@ interface Props {
     required?: boolean;
     name?: string;
     id?: string;
+    autocomplete?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -25,6 +26,7 @@ const props = withDefaults(defineProps<Props>(), {
     required: false,
     name: undefined,
     id: undefined,
+    autocomplete: undefined,
 });
 
 const emit = defineEmits<{
@@ -61,6 +63,7 @@ const onInput = (event: Event) => {
             :type="type"
             :value="modelValue"
             :placeholder="placeholder"
+            :autocomplete="autocomplete"
             :disabled="disabled"
             :required="required"
             :aria-invalid="Boolean(error)"
