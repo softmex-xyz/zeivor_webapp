@@ -17,6 +17,37 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/experto', function () {
+    return Inertia::render('Registro');
+})->name('registro');
+
+Route::get('/experto/planes', function () {
+    return Inertia::render('Planes');
+})->name('planes');
+
+Route::get('/seguridad', function () {
+    return Inertia::render('Seguridad');
+})->name('seguridad');
+
+Route::get("/usuarios", function (){
+    return Inertia::render("Usuarios");
+})->name("usuarios");
+
+Route::get("/experto/pago-exitoso", function () {
+    return Inertia::render("PagoExitoso");
+})->name("pago-exitoso");
+
+Route::get("/experto/terminar-perfil", function () {
+    return Inertia::render("TerminarPerfil");
+})->name("terminar-perfil");
+
+Route::get("/experto/bienvenido", function () {
+    return Inertia::render("Bienvenido");
+})->name("bienvenido");
+
+Route::get("/contacto", function () {
+    return Inertia::render("Contacto");
+})->name("contacto");
+
     return Inertia::render('Register');
 })->name('register');
 Route::get('/login', [SessionController::class, 'create'])->name('login');

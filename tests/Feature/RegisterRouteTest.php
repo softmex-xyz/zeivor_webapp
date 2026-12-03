@@ -12,7 +12,6 @@ class RegisterRouteTest extends TestCase
         $response = $this->get('/experto');
 
         $response->assertStatus(200);
-        $response->assertInertia(fn (Assert $page) => $page->component('Register'));
+        $response->assertInertia(fn (Assert $page) => $page->component('Registro'));
     }
 }
-
