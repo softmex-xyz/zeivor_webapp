@@ -16,6 +16,9 @@ Route::get('/', function () {
     ]);
 })->name('home');
 
+Route::get('/experto', function () {
+    return Inertia::render('Register');
+})->name('register');
 Route::get('/login', [SessionController::class, 'create'])->name('login');
 Route::post('/login', [SessionController::class, 'store'])->middleware('throttle:login')->name('login.store');
 
